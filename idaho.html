@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idaho Check-In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* MOSAIC Check-In page v3 · MosesSTEMinc L3C. Contains no course content or answers. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#eef3f7,#0c1620);--card:light-dark(#ffffff,#14222f);--ink:light-dark(#10202e,#e7eef4);
+ --muted:light-dark(#526474,#9fb1c1);--lake:light-dark(#0f4c75,#5fa8d8);--lake2:light-dark(#d9e8f3,#1b3347);
+ --acc:#e8661c;--ok:light-dark(#1d7a46,#5cd08e);--okbg:light-dark(#e3f4ea,#17321f);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe7e5,#3a1c1a);--line:light-dark(#cfdbe5,#2a3f52);--warn:light-dark(#8a4b00,#ffc074)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,4vw,36px);text-wrap:balance}h2{font-size:22px}
+a{color:var(--lake)}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px) 32px}
+header{background:#0f4c75;color:#fff;padding:18px max(4vw,14px) 18px}
+header .in{max-width:860px;margin:0 auto}
+.brand{font-size:14px;opacity:.92;margin-bottom:8px}
+header p{margin:6px 0 0;opacity:.92}
+.strip{display:flex;gap:6px;margin-top:14px}
+.strip span{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.28);transition:background .3s}
+.strip span.done{background:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,26px);margin-top:18px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--lake);background:var(--lake2);padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.lead{color:var(--muted);margin:6px 0 14px}
+.illus{font-size:13px;color:var(--muted);font-style:italic;margin:-6px 0 12px}
+label.f{display:block;font-weight:600;margin-bottom:6px}
+input[type=text],select{font:16px Inter,sans-serif;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;cursor:pointer;background:var(--lake);color:#fff}
+button.ghost{background:transparent;color:var(--lake);border:1px solid var(--lake)}
+button.small{min-height:36px;font-size:14px;padding:0 12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.pool,.bin .drop{display:flex;flex-wrap:wrap;gap:8px;min-height:56px}
+.pool{padding:10px;border:1px dashed var(--line);border-radius:12px}
+.chip{font:15px/1.35 Inter,sans-serif;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;max-width:100%;cursor:grab}
+.chip.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.chip.right{background:var(--okbg);border-color:var(--ok)}.chip.wrong{background:var(--nobg);border-color:var(--no)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:12px}
+.bin{border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--card);cursor:pointer}
+.bin h3{font-size:16px;margin-bottom:2px}.bin small{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+.bin.hot{border-color:var(--acc)}
+.bin .drop{flex-direction:column}
+.mrow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.mrow b{font-weight:600}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr) 28px}.mrow select{grid-column:1}.mrow .mk{grid-row:1;grid-column:2}}
+.mk{font-weight:700;text-align:center}.mk.y{color:var(--ok)}.mk.n{color:var(--no)}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:8px;cursor:pointer}
+.opt input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--lake)}
+.opt.right{background:var(--okbg);border-color:var(--ok)}.opt.wrong{background:var(--nobg);border-color:var(--no)}
+.fb{font-size:15px;margin-top:6px}
+.fb:empty{display:none}
+.ifb{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.ifb:empty{display:none}
+.ifb li{font-size:15px;padding:8px 12px;border-radius:10px;border-left:4px solid var(--ok);background:var(--okbg)}
+.ifb li.no{border-left-color:var(--no);background:var(--nobg)}
+.stim{margin:4px 0 14px;padding:12px;border-radius:12px;background:var(--bg)}
+.stim figcaption{font-weight:600;margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--lake2)}
+.src{font-size:13px;color:var(--muted);margin:8px 0 0}
+.models{display:grid;gap:10px;margin:4px 0 14px}
+.mdl{background:var(--bg);border-radius:12px;padding:12px}
+.mlabel{font-weight:700;font-family:"Inter Tight",sans-serif;margin-bottom:8px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.box{border:2px solid var(--lake);background:var(--card);border-radius:10px;padding:8px 12px;font-weight:600;font-size:15px}
+.arr{color:var(--acc);font-weight:700;font-size:14px;display:flex;align-items:center;gap:4px}
+.mcap{margin:8px 0 0;font-size:15px}
+.score{font-weight:600}
+.locked{font-size:14px;color:var(--muted)}
+.saved{font-size:14px;margin-top:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.saved.ok{color:var(--ok)}.saved.warn{color:var(--warn)}
+.result{background:#0f4c75;color:#fff;border:0}
+.result .big{font:700 clamp(40px,8vw,64px)/1 "Inter Tight",sans-serif}
+.result .lead,.result .note{color:#dce9f3}
+.result .tag{background:#fff}
+.result .saved.ok{color:#bff0d2}.result .saved.warn{color:#ffd9a8}
+.result ul{margin:8px 0 0;padding-left:20px}
+.mastery{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:99px;font-weight:600;background:#fff;color:#0f4c75}
+textarea{width:100%;font:14px/1.5 ui-monospace,Menlo,monospace;padding:12px;border-radius:10px;border:0;min-height:220px;color:#10202e;background:#fff}
+.next{background:#fff;color:#10202e;border-radius:12px;padding:12px 14px;margin-top:14px}
+footer{max-width:860px;margin:0 auto;padding:0 max(4vw,14px) 40px;font-size:13px;color:var(--muted)}
+footer h3{font-size:15px;color:var(--ink);margin:18px 0 6px}
+footer ol{padding-left:18px;margin:0}
+footer li{margin-bottom:4px;overflow-wrap:anywhere}
+.mods{display:grid;gap:10px;margin-top:12px}
+.mods a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);font-weight:600}
+.hide{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="brand">MosesSTEMinc L3C · Professional Learning Academy · MOSAIC Framework™</div>
+  <h1 id="title">MOSAIC Check-In</h1>
+  <p id="sub"></p>
+  <div class="strip" id="strip" aria-hidden="true"></div>
+</div></header>
+
+<div class="wrap" style="padding-bottom:0"><section class="card" id="wait" aria-live="polite"></section></div>
+
+<main class="wrap hide" id="app">
+  <section class="card" id="who">
+    <span class="tag">Before you start</span>
+    <p class="lead" id="intro" style="margin-top:0"></p>
+    <label class="f" for="pname">Your name, exactly as it appears in Canvas</label>
+    <input type="text" id="pname" autocomplete="name" placeholder="First Last" maxlength="100">
+    <p class="lead" style="margin:8px 0 0">Your first answer on each activity is scored and sent to your instructor. You can retry any activity for practice; the first score stays. Mastery target: 80%.</p>
+  </section>
+  <div id="acts"></div>
+  <section class="card result hide" id="done" aria-live="polite"></section>
+</main>
+
+<main class="wrap hide" id="chooser">
+  <section class="card">
+    <span class="tag">Choose a module</span>
+    <p class="lead">Open the check-in from your Canvas assignment, or choose a module below.</p>
+    <div class="mods" id="modlist"></div>
+  </section>
+</main>
+
+<main class="wrap hide" id="verify">
+  <section class="card">
+    <span class="tag">Instructor tool</span>
+    <h2>Verify a completion receipt</h2>
+    <p class="lead">Enter the details exactly as they appear on the participant’s receipt. A matching code shows the receipt wasn’t edited. It is not proof of identity.</p>
+    <label class="f" for="vn">Name</label><input type="text" id="vn">
+    <div class="row" style="margin-top:10px">
+      <div style="flex:1 1 140px"><label class="f" for="vm">Module ID (e.g. m3)</label><input type="text" id="vm"></div>
+      <div style="flex:1 1 100px"><label class="f" for="vs">Points earned</label><input type="text" id="vs" inputmode="numeric"></div>
+      <div style="flex:1 1 100px"><label class="f" for="vt">Points possible</label><input type="text" id="vt" inputmode="numeric"></div>
+      <div style="flex:1 1 140px"><label class="f" for="vc">Code</label><input type="text" id="vc"></div>
+    </div>
+    <div class="row"><button id="vgo">Check receipt</button><span id="vout" class="score" aria-live="polite"></span></div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+
+<script src="config.js"></script>
+<script>
+(function(){
+/* Page only: questions load from, and answers are scored by, the private MosesSTEMinc script. */
+const API = window.MOSAIC_API || "", EDITION = "idaho";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reveal = id => { $("#wait").classList.add("hide"); $(id).classList.remove("hide"); };
+
+function footer(D, sources) {
+  const list = sources.map(s => `<li>${esc(s.label)} ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\//, ""))}</a>` : ""}</li>`).join("");
+  $("#foot").innerHTML = `<h3>Sources</h3><ol>${list}</ol>
+    <p>Student models, student statements, and classroom scenarios marked “illustrative” or “hypothetical” were created for professional learning and are not actual student work. Scientific findings are reported only as stated in the cited sources.</p>
+    <p><b>MosesSTEMinc L3C</b> · Professional Learning Academy · MOSAIC Framework™ · ${esc(D.editionLabel)} · <a href="https://www.mosesscience.net" target="_blank" rel="noopener">www.mosesscience.net</a><br>
+    © 2026 MosesSTEMinc L3C. All rights reserved. MOSAIC Framework™ is a trademark of MosesSTEMinc L3C. Redistribution or commercial resale requires written permission.</p>`;
+}
+
+let seq = 0;
+function once(params) {
+  return new Promise((resolve, reject) => {
+    const cb = "mosaicCb" + Date.now().toString(36) + (seq++), s = document.createElement("script");
+    const done = () => { clearTimeout(timer); window[cb] = function () {}; s.remove(); };
+    const timer = setTimeout(() => { done(); reject(new Error("timeout")); }, 25000);
+    window[cb] = d => { done(); resolve(d); };
+    s.onerror = () => { done(); reject(new Error("network")); };
+    s.src = API + "?" + new URLSearchParams(Object.assign({ edition: EDITION, callback: cb }, params)).toString();
+    document.head.appendChild(s);
+  });
+}
+const call = p => once(p).catch(() => new Promise(r => setTimeout(r, 1500)).then(() => once(p)));
+
+const params = new URLSearchParams(location.search), hash = location.hash.replace("#", "");
+const SID = Math.random().toString(36).slice(2, 10);
+const modId = params.get("m") || (/^m\w{1,3}$/.test(hash) ? hash : "");
+
+function start() {
+  const verify = hash === "verify" || params.get("verify") !== null;
+  $("#wait").innerHTML = '<p class="lead" style="margin:0">Loading your check-in…</p>';
+  $("#wait").classList.remove("hide");
+  call(modId && !verify ? { action: "module", module: modId } : { action: "index" }).then(D => {
+    if (!D.ok) { if (modId) { location.replace(location.pathname); return; } throw new Error(D.error); }
+    $("#sub").textContent = D.course + " · " + D.editionLabel;
+    if (verify) showVerify(D); else if (D.module) showModule(D, D.module); else showIndex(D);
+  }).catch(() => {
+    $("#wait").innerHTML = '<h2>The check-in didn’t load</h2><p class="lead">Check your internet connection and try again. If it keeps happening, let your instructor know.</p><button type="button">Try again</button>';
+    $("#wait button").onclick = start;
+  });
+}
+
+function showIndex(D) {
+  reveal("#chooser"); $("#title").textContent = "MOSAIC Check-Ins"; footer(D, D.sources);
+  $("#modlist").innerHTML = D.modules.map(m => `<a href="?m=${esc(m.id)}">${esc(m.title)}<br><span class="locked">${esc(m.assignment)}</span></a>`).join("");
+}
+
+function showVerify(D) {
+  reveal("#verify"); $("#title").textContent = "Receipt Checker"; footer(D, D.sources);
+  $("#vgo").onclick = () => {
+    const out = $("#vout"), v = id => $(id).value.trim(); out.style.color = ""; out.textContent = "Checking…";
+    call({ action: "verify", name: v("#vn"), module: v("#vm").toLowerCase(), score: v("#vs"), total: v("#vt"), code: v("#vc") }).then(r => {
+      out.textContent = r.match ? "✓ Code matches this name and score" : "✗ Does not match. Check spelling and numbers.";
+      out.style.color = r.match ? "var(--ok)" : "var(--no)";
+    }).catch(() => { out.textContent = "Couldn’t reach the checker. Try again."; });
+  };
+}
+
+function stimulus(st) {
+  if (!st) return "";
+  if (st.kind === "table") return `<figure class="stim" style="margin-left:0;margin-right:0"><figcaption>${esc(st.caption)}</figcaption><div class="scroll"><table><thead><tr>${st.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${st.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${st.sourceText ? `<p class="src">Source: ${esc(st.sourceText)}</p>` : ""}</figure>`;
+  if (st.kind === "models") return `<div class="models">${st.items.map(m => `<div class="mdl"><div class="mlabel">${esc(m.label)}</div><div class="chain" role="img" aria-label="${esc(m.chain.join(" leads to "))}">${m.chain.map((b, i) => `<span class="box">${esc(b)}</span>` + (i < m.chain.length - 1 ? `<span class="arr" aria-hidden="true">${m.arrows && m.arrows[i] ? `<small>${esc(m.arrows[i])}</small>` : ""}→</span>` : "")).join("")}</div>${m.caption ? `<p class="mcap">${esc(m.caption)}</p>` : ""}</div>`).join("")}</div>`;
+  return "";
+}
+const itemFb = (ok, text, extra) => `<li class="${ok ? "" : "no"}"><b>${ok ? "✓" : "✗"}</b> ${esc(text)}${extra ? " " + esc(extra) : ""}</li>`;
+
+/* Each type: draw(), read() -> {answers} or {need}, mark(marks) */
+const R = {
+ sort(a, el) {
+  let pick = null;
+  const draw = () => {
+   pick = null; delete el.dataset.checked;
+   el.querySelector(".body").innerHTML = `<div class="pool" aria-label="Items to sort"></div><div class="bins">${a.bins.map(b => `<div class="bin" data-bin="${esc(b.id)}" tabindex="0" role="button" aria-label="Place in ${esc(b.name)}"><h3>${esc(b.name)}</h3><small>${esc(b.hint)}</small><div class="drop"></div></div>`).join("")}</div>`;
+   const pool = el.querySelector(".pool");
+   shuffle(a.items).forEach(it => {
+    const c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.textContent = it.t; c.dataset.id = it.id; c.draggable = true;
+    c.addEventListener("click", e => { e.stopPropagation(); if (el.dataset.checked) return;
+      if (c.parentElement !== pool) {
+        if (pick && pick !== c) { pick.classList.remove("sel"); c.parentElement.appendChild(pick); pick.focus(); pick = null; return; }
+        pool.appendChild(c); return; }
+      el.querySelectorAll(".chip.sel").forEach(x => x !== c && x.classList.remove("sel"));
+      c.classList.toggle("sel"); pick = c.classList.contains("sel") ? c : null; });
+    c.addEventListener("dragstart", e => { pick = c; e.dataTransfer.setData("text/plain", it.id); });
+    pool.appendChild(c);
+   });
+   el.querySelectorAll(".bin").forEach(b => {
+    const put = () => { if (!pick || el.dataset.checked) return; pick.classList.remove("sel"); b.querySelector(".drop").appendChild(pick); pick.focus(); pick = null; };
+    b.addEventListener("click", put);
+    b.addEventListener("keydown", e => { if (e.target === b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); put(); } });
+    b.addEventListener("dragover", e => { e.preventDefault(); b.classList.add("hot"); });
+    b.addEventListener("dragleave", () => b.classList.remove("hot"));
+    b.addEventListener("drop", e => { e.preventDefault(); b.classList.remove("hot"); put(); });
+   });
+  };
+  return { draw,
+   read() { if (el.querySelector(".pool").children.length) return { need: "Place every item before checking." };
+     const o = {}; el.querySelectorAll(".bin").forEach(b => b.querySelectorAll(".chip").forEach(c => { o[c.dataset.id] = b.dataset.bin; })); return { answers: o }; },
+   lock(on) { if (on) el.dataset.checked = 1; else delete el.dataset.checked; },
+   mark(ms) { const by = {}; ms.forEach(m => { by[m.id] = m; }); const fbs = [];
+     el.querySelectorAll(".bin .chip").forEach(c => { const m = by[c.dataset.id]; c.classList.add(m.ok ? "right" : "wrong");
+       c.setAttribute("aria-label", c.textContent + (m.ok ? ": correct" : ": belongs in " + m.right));
+       fbs.push(itemFb(m.ok, m.ok ? m.right + "." : "Belongs in " + m.right + ".", m.fb)); });
+     el.querySelector(".ifb").innerHTML = fbs.join(""); } };
+ },
+ match(a, el, i) {
+  const opts = a.fixed ? a.options : shuffle(a.options), sels = () => [...el.querySelectorAll("select")];
+  return {
+   draw() { el.querySelector(".body").innerHTML = a.rows.map((l, k) => `<div class="mrow"><b id="ml${i}_${k}">${esc(l)}</b><select aria-labelledby="ml${i}_${k}"><option value="">Choose…</option>${opts.map(r => `<option>${esc(r)}</option>`).join("")}</select><span class="mk" aria-live="polite"></span></div>`).join(""); },
+   read() { const v = sels().map(s => s.value); return v.some(x => !x) ? { need: "Make a choice for every row." } : { answers: sels().map(s => opts[s.selectedIndex - 1]) }; },
+   lock(on) { sels().forEach(s => { s.disabled = on; }); },
+   mark(ms) { sels().forEach((s, k) => { const m = s.nextElementSibling; m.textContent = ms[k].ok ? "✓" : "✗"; m.className = "mk " + (ms[k].ok ? "y" : "n"); });
+     el.querySelector(".ifb").innerHTML = ms.map((m, k) => itemFb(m.ok, a.rows[k] + ": " + m.right + ".", m.fb)).join(""); } };
+ },
+ evaluate(a, el) {
+  const boxes = () => [...el.querySelectorAll(".opt input")];
+  return {
+   draw() { el.querySelector(".body").innerHTML = a.options.map(t => `<label class="opt"><input type="checkbox"><span><span>${esc(t)}</span><div class="fb"></div></span></label>`).join(""); },
+   read() { return { answers: boxes().map(b => b.checked) }; },
+   lock(on) { boxes().forEach(b => { b.disabled = on; }); },
+   mark(ms) { boxes().forEach((b, k) => { const l = b.closest(".opt"), m = ms[k]; l.classList.add(m.ok ? "right" : "wrong"); l.querySelector(".fb").textContent = (m.ok ? "✓ " : "✗ ") + (m.right ? "Accurate. " : "Not accurate. ") + m.fb; });
+     el.querySelector(".fbx").textContent = "Each statement earns a point when judged correctly: selected if accurate, left blank if not."; } };
+ },
+ scenario(a, el, i) {
+  const picked = qi => el.querySelector(`input[name=s${i}_${qi}]:checked`);
+  return {
+   draw() { el.querySelector(".body").innerHTML = a.questions.map((q, qi) => `<fieldset style="border:0;padding:0;margin:${qi ? "22px" : "0"} 0 0"><legend style="font-weight:600;padding:0">${qi + 1}. ${esc(q.q)}</legend>${q.options.map((t, k) => `<label class="opt"><input type="radio" name="s${i}_${qi}" value="${k}"><span><span>${esc(t)}</span><div class="fb"></div></span></label>`).join("")}</fieldset>`).join(""); },
+   read() { return a.questions.some((q, qi) => !picked(qi)) ? { need: "Answer every question first." } : { answers: a.questions.map((q, qi) => Number(picked(qi).value)) }; },
+   lock(on) { el.querySelectorAll(".opt input").forEach(b => { b.disabled = on; }); },
+   mark(ms) { a.questions.forEach((q, qi) => el.querySelectorAll(`input[name=s${i}_${qi}]`).forEach(r => { const l = r.closest(".opt"), m = ms[qi];
+     if (r.checked) { l.classList.add(m.ok ? "right" : "wrong"); l.querySelector(".fb").textContent = (m.ok ? "✓ " : "✗ ") + m.fb; }
+     else if (Number(r.value) === m.right) { l.classList.add("right"); l.querySelector(".fb").textContent = "Best answer: " + m.rightFb; } })); } };
+ }
+};
+
+function showModule(D, MOD) {
+  reveal("#app"); document.title = MOD.title; $("#title").textContent = MOD.title;
+  $("#intro").textContent = MOD.intro + " Then continue to " + MOD.assignment + ".";
+  footer(D, MOD.sources);
+  $("#strip").innerHTML = MOD.activities.map(() => "<span></span>").join("");
+  let doneShown = false;
+  const foot = `<div class="row"><button type="button" class="check">Check answers</button><button type="button" class="ghost retry hide">Try again for practice</button><span class="score" aria-live="polite"></span></div><div class="locked"></div><div class="saved" aria-live="polite"></div>`;
+  MOD.activities.forEach((a, i) => {
+    const el = document.createElement("section"); el.className = "card";
+    el.innerHTML = `<span class="tag">Activity ${i + 1} · ${esc(a.tag)} · ${a.points} points</span><h2>${esc(a.title)}</h2>${a.prompt ? `<p class="lead">${esc(a.prompt)}</p>` : ""}${a.illustrative ? `<p class="illus">${esc(a.illustrative)}</p>` : ""}${stimulus(a.stimulus)}<div class="body"></div><p class="fb fbx"></p><ul class="ifb"></ul>${foot}`;
+    $("#acts").appendChild(el);
+    const T = R[a.type](a, el, i), q = s => el.querySelector(s); T.draw();
+    q(".check").onclick = () => {
+      const say = t => { q(".score").textContent = t; }, name = $("#pname").value.trim();
+      if (!name) { say("Enter your name at the top first."); $("#pname").focus(); return; }
+      const r = T.read(); if (r.need) { say(r.need); return; }
+      const btn = q(".check"), sv = q(".saved"); btn.disabled = true; T.lock(true); $("#pname").readOnly = true; say("Checking your answers…"); sv.textContent = ""; sv.className = "saved";
+      call({ action: "check", module: modId, activity: i, name, session: SID, answers: JSON.stringify(r.answers) }).then(res => {
+        if (!res.ok) throw new Error(res.error);
+        T.mark(res.marks); $("#strip").children[i].classList.add("done");
+        say(`First-attempt score: ${res.recorded.earned} / ${res.recorded.total}`);
+        q(".locked").textContent = res.isFirst || el.dataset.first === undefined && res.earned === res.recorded.earned ? "" : `Practice attempt: ${res.earned} / ${res.total}. Your recorded score is the first attempt.`;
+        el.dataset.first = 1; sv.className = "saved ok"; sv.textContent = res.isFirst ? "✓ Score saved to your instructor’s record." : "✓ Already saved to your instructor’s record.";
+        btn.classList.add("hide"); q(".retry").classList.remove("hide");
+        if (res.done && !doneShown) { doneShown = true; showDone(D, MOD, res.done, name); }
+      }).catch(e => { T.lock(false); say(""); sv.className = "saved warn";
+        sv.textContent = "⚠ Not saved yet" + (/timeout|network/.test(e.message) ? ". Your answers are still here. Press Check answers to try again." : ": " + e.message + ".");
+      }).then(() => { btn.disabled = false; });
+    };
+    q(".retry").onclick = () => { q(".fbx").textContent = ""; q(".ifb").innerHTML = ""; q(".check").classList.remove("hide"); q(".retry").classList.add("hide"); T.draw(); };
+  });
+}
+
+function showDone(D, MOD, r, name) {
+  const pct = Math.round(r.earned / r.total * 100), d = $("#done"); d.classList.remove("hide");
+  d.innerHTML = `<span class="tag">Check-in complete</span><div class="big">${pct}%</div>
+    <p class="lead">${r.earned} of ${r.total} points on first attempts.</p>
+    <span class="mastery">${r.met ? "✓ Mastery target met (80%)" : "Below the 80% mastery target"}</span>
+    ${r.met ? "" : `<p class="lead" style="margin-top:10px">Review the feedback in each activity and retry any activity for practice. Your first-attempt score is the one recorded.</p>`}
+    <ul>${MOD.activities.map((a, i) => `<li>Activity ${i + 1} · ${esc(a.title)}: ${r.scores[i].earned} / ${r.scores[i].total}</li>`).join("")}</ul>
+    <div class="saved ok">✓ Completion saved to your instructor’s record.</div>
+    <label class="f" for="rcpt" style="margin-top:14px">Your completion receipt</label>
+    <textarea id="rcpt" readonly></textarea>
+    <div class="row"><button type="button" id="copy" style="background:#fff;color:#0f4c75">Copy receipt</button><span id="cmsg"></span></div>
+    <div class="next"><b>Next:</b> continue to ${esc(MOD.assignment)} below. Keep this receipt for your records.</div>`;
+  $("#rcpt").value = `MOSAIC Check-In Receipt\n${D.course}\n${D.editionLabel} · MosesSTEMinc L3C Professional Learning Academy\nModule: ${modId} · ${MOD.title}\nName: ${name}\nScore: ${r.earned}/${r.total} (${pct}%)\nMastery (80%): ${r.met ? "Met" : "Not yet"}\nCompleted: ${new Date(r.when).toLocaleString()}\nCode: ${r.code}`;
+  $("#copy").addEventListener("click", () => { const t = $("#rcpt");
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => $("#cmsg").textContent = "Copied.").catch(() => { t.select(); $("#cmsg").textContent = "Press Ctrl/Cmd+C to copy."; }); });
+  d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+start();
+})();
+</script>
+</body>
+</html>
